@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Baymax — Assistente de Saúde</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- OVERLAY + PAINEL -->
+    <div class="ov" id="ov" onclick="closePanel()"></div>
+    <div class="panel" id="panel">
+        <div class="ph">
+            <h2>⚕️ Central de Saúde</h2><button onclick="closePanel()">✕</button>
+        </div>
+        <div class="pb">
+            <div class="psect">
+                <h3>APIs Integradas (100% gratuitas)</h3>
+                <div class="ic">
+                    <span class="pill a">Wikipedia PT-BR</span>
+                    <span class="pill g">Open Food Facts</span>
+                    <span class="pill a">Wikidata SPARQL</span>
+                    <span class="pill g">DuckDuckGo Instant</span>
+                    <span class="pill m">MedlinePlus (NIH)</span>
+                    <span class="pill a">Open Disease API</span>
+                    <span class="pill g">USDA FoodData</span>
+                    <span class="pill r">Base Local Baymax</span>
+                </div>
+            </div>
+            <div class="psect">
+                <h3>Emergências Brasil</h3>
+                <div class="ic" style="border-color:rgba(239,83,80,.3);background:rgba(239,83,80,.05)">
+                    <strong style="color:var(--red)">🚨 192</strong> — SAMU<br>
+                    <strong style="color:var(--red)">🚒 193</strong> — Bombeiros<br>
+                    <strong style="color:var(--red)">💙 188</strong> — CVV (Crise/Suicídio)<br>
+                    <strong style="color:var(--red)">📞 136</strong> — Disque Saúde
+                </div>
+            </div>
+            <div class="psect">
+                <h3>Como usar</h3>
+                <div class="ic">
+                    💬 <strong>Texto:</strong> Digite qualquer dúvida<br>
+                    🎤 <strong>Voz:</strong> Clique no microfone<br>
+                    🔊 <strong>Áudio:</strong> Respostas em voz<br><br>
+                    Diga: <em>"sintomas de..."</em>, <em>"calorias do..."</em>, <em>"remédio para..."</em>,
+                    <em>"exercício para..."</em>
+                </div>
+            </div>
+            <div class="psect">
+                <h3>Aviso Legal</h3>
+                <div class="ic" style="font-size:11px">⚠️ Informações educativas apenas. Não substitui consulta médica.
+                    Para diagnósticos, procure um profissional habilitado.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="bav">
+            <div class="bface">
+                <div class="beye"></div>
+                <div class="bline"></div>
+                <div class="beye"></div>
+            </div>
+        </div>
+        <div class="hinfo">
+            <h1>Baymax</h1>
+            <p>Assistente Pessoal de Saúde</p>
+        </div>
+        <div class="hdot"></div>
+        <button class="hbtn" id="vbtn" onclick="toggleVoz()">🔊 Voz</button>
+        <button class="hbtn" onclick="openPanel()">☰</button>
+    </header>
+
+    <!-- VITALS BAR -->
+    <div class="vbar">
+        <div class="vchip" onclick="qs('Números de emergência médica')"><b>🚨 192</b><span>SAMU</span></div>
+        <div class="vchip" onclick="qs('Calcular IMC')"><b>📊 IMC</b><span>Calcular</span></div>
+        <div class="vchip" onclick="qs('Calorias do arroz cozido')"><b>🥗 Nutri</b><span>Alimentos</span></div>
+        <div class="vchip" onclick="qs('Remédio para dor de cabeça')"><b>💊 Remédio</b><span>Buscar</span></div>
+        <div class="vchip" onclick="qs('Exercício para perder peso')"><b>🏃 Treino</b><span>Exercícios</span></div>
+        <div class="vchip" onclick="qs('Sintomas de ansiedade')"><b>🧠 Mental</b><span>Saúde</span></div>
+        <div class="vchip" onclick="qs('Como dormir melhor')"><b>😴 Sono</b><span>Dicas</span></div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat"></div>
+
+    <!-- SUGESTÕES -->
+    <div id="sugs">
+        <button class="sug" onclick="qs('Quem é você?')">👋 Quem é você?</button>
+        <button class="sug" onclick="qs('O que é hipertensão?')">❤️ Hipertensão</button>
+        <button class="sug" onclick="qs('Sintomas de diabetes')">🍬 Diabetes</button>
+        <button class="sug" onclick="qs('Calorias do frango grelhado')">🍗 Calorias</button>
+        <button class="sug" onclick="qs('Exercício para emagrecer')">🏃 Exercícios</button>
+        <button class="sug" onclick="qs('Remédio para azia')">💊 Remédios</button>
+        <button class="sug" onclick="qs('O que é ansiedade?')">🧠 Ansiedade</button>
+        <button class="sug" onclick="qs('Como dormir melhor?')">😴 Sono</button>
+        <button class="sug" onclick="qs('Vitamina D')">☀️ Vitaminas</button>
+        <button class="sug" onclick="qs('Primeiros socorros engasgo')">🆘 Socorros</button>
+    </div>
+
+    <!-- STATUS -->
+    <div id="sbar"></div>
+
+    <!-- INPUT -->
+    <div class="iarea">
+        <div class="iwrap">
+            <textarea id="perg" rows="1" placeholder="Pergunte sobre saúde, sintomas, remédios, nutrição..."
+                onkeydown="onKey(event)" oninput="rsz(this)"></textarea>
+            <button class="ibtn mic" id="mbtn" onclick="toggleMic()" title="Microfone">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+                </svg>
+            </button>
+            <button class="ibtn send" id="sbtn" onclick="enviar()" title="Enviar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ADICIONE ESSA LINHA NO <head> DO SEU HTML (antes do script.js) -->
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
